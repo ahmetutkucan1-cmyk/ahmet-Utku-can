@@ -1,42 +1,5 @@
-
-export default function AdminPage() {
-  return (
-    <main className="container">
-      <header>
-        <nav>
-          <a className="logo" href="/">AHMET UTKU CAN</a>
-          <a href="/">Kitaplığa Dön</a>
-        </nav>
-      </header>
-
-      <section className="hero">
-        <h1>YÖNETİM PANELİ</h1>
-        <p>Dijital kitaplık yönetim alanı</p>
-      </section>
-
-      <section className="book">
-        <h2>Yönetici Girişi</h2>
-        <p>Bu alan yalnızca kitaplık sahibine açıktır.</p>
-
-        <form action="/api/admin/login" method="POST">
-          <label htmlFor="password">Yönetici şifresi</label>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            placeholder="Şifrenizi girin"
-            required
-          />
-
-          <button type="submit">Giriş Yap</button>
-        </form>
-      </section>
-
-      <footer>
-        © 2026 AHMET UTKU CAN
-        <br />
-        Yönetim Paneli
-      </footer>
-    </main>
-  );
+import Link from "next/link";
+export default function AdminPage({searchParams}:{searchParams:{error?:string}}) {
+ const error=searchParams?.error;
+ return <main className="container narrow"><header className="site-header"><Link className="logo" href="/">AHMET UTKU CAN</Link><Link className="nav-link" href="/">Kitaplığa dön</Link></header><section className="admin-login"><p className="eyebrow">ÖZEL ERİŞİM</p><h1>Yönetici girişi</h1><p className="muted">Bu alan yalnızca kitaplık sahibine açıktır.</p>{error==="1"&&<p className="notice error">Şifre hatalı. Tekrar deneyin.</p>}{error==="config"&&<p className="notice error">Sunucu ayarları eksik. Vercel ortam değişkenlerini kontrol edin.</p>}<form action="/admin/login" method="POST" className="admin-form"><label htmlFor="password">Yönetici şifresi</label><input id="password" name="password" type="password" autoComplete="current-password" required/><button type="submit">Güvenli giriş yap →</button></form></section><footer>© 2026 AHMET UTKU CAN · Yönetim alanı</footer></main>;
 }
