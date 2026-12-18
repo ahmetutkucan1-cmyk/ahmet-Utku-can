@@ -1,49 +1,9 @@
-
-import { cookies } from "next/headers";
+import Link from "next/link";
 import { redirect } from "next/navigation";
-
-export default async function AdminPanel() {
-  const cookieStore = await cookies();
-  const session = cookieStore.get("admin_session");
-
-  if (session?.value !== "authenticated") {
-    redirect("/admin");
-  }
-
-  return (
-    <main className="container">
-      <header>
-        <nav>
-          <a className="logo" href="/">AHMET UTKU CAN</a>
-          <a href="/">Kitaplığa Dön</a>
-        </nav>
-      </header>
-
-      <section className="hero">
-        <h1>YÖNETİM PANELİ</h1>
-        <p>Kitaplığını buradan yönetebilirsin.</p>
-      </section>
-
-      <section className="books">
-        <div className="book">
-          <h2>Kitap Yönetimi</h2>
-          <p>Kitaplarını ve içeriklerini düzenle.</p>
-        </div>
-
-        <div className="book">
-          <h2>Yeni Kitap</h2>
-          <p>Kitaplığına yeni eserler ekle.</p>
-        </div>
-
-        <div className="book">
-          <h2>Genel Ayarlar</h2>
-          <p>Kitaplık bilgilerini yönet.</p>
-        </div>
-      </section>
-
-      <footer>
-        © 2026 AHMET UTKU CAN
-      </footer>
-    </main>
-  );
+import { isAdminAuthenticated } from "@/lib/auth";
+import { chapters } from "@/lib/book";
+export const dynamic="force-dynamic";
+export default async function AdminPanel(){
+ if(!(await isAdminAuthenticated())) redirect("/admin");
+ return <main className="container"><header className="site-header"><Link className="logo" href="/">AHMET UTKU CAN</Link><div className="nav-actions"><Link className="nav-link" href="/">Siteyi görüntüle</Link><form action="/admin/logout" method="POST"><button className="button-quiet" type="submit">Çıkış yap</button></form></div></header><section className="dashboard-heading"><p className="eyebrow">ÖZEL YÖNETİM ALANI</p><h1>Hoş geldin.</h1><p className="muted">Dijital kitaplığının genel durumu.</p></section><section className="stats-grid"><div className="stat-card"><span>Yayındaki kitap</span><strong>1</strong></div><div className="stat-card"><span>Kitap bölümü</span><strong>{chapters.length}</strong></div><div className="stat-card"><span>Okuma erişimi</span><strong>Ücretsiz</strong></div></section><section className="dashboard-card"><div><p className="eyebrow">YAYINDAKİ ESER</p><h2>KENDİMİ KAYBETTİM</h2><p className="muted">Kaybedecek bir şeyim yok derken, kendimi kaybettim.</p></div><Link className="text-link" href="/kitap/kendimi-kaybettim">Kitabı aç →</Link></section><section className="dashboard-card"><div><h2>Yayın bilgisi</h2><p className="muted">Kitap ziyaretçilere ücretsiz ve herkese açıktır. Yönetici oturumu imzalı, HTTP-only çerezle korunur ve 8 saat sonra sona erer.</p><p className="muted">Kitap metni GitHub deposundaki src/lib/book.ts dosyasından yönetilir. Bu panel çevrimiçi metin editörü veya veritabanı içermez.</p></div></section><footer>© 2026 AHMET UTKU CAN · Yönetim paneli</footer></main>;
 }
