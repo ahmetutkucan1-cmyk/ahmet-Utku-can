@@ -1,18 +1,6 @@
-
 import { NextResponse } from "next/server";
-
+import { clearAdminSession } from "@/lib/auth";
 export async function POST(request: Request) {
-  const response = NextResponse.redirect(
-    new URL("/admin", request.url)
-  );
-
-  response.cookies.set("admin_session", "", {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    maxAge: 0
-  });
-
-  return response;
+  clearAdminSession();
+  return NextResponse.redirect(new URL("/admin",request.url));
 }
