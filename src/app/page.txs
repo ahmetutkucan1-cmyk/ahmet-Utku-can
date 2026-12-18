@@ -1,0 +1,50 @@
+
+const books = [
+  {
+    title: "KENDİMİ KAYBETTİM",
+    subtitle: "Kaybedecek bir şeyim yok derken, kendimi kaybettim.",
+    author: "AHMET UTKU CAN",
+    link: "/kitap/kendimi-kaybettim"
+  }
+];
+
+export default function Home() {
+  return (
+    <main className="container">
+      <header>
+        <nav>
+          <div className="logo">AHMET UTKU CAN</div>
+          <a href="/admin">Yönetim</a>
+        </nav>
+      </header>
+
+      <section className="hero">
+        <h1>AHMET UTKU CAN</h1>
+        <p>Her kitabın içinde başka bir hikâye var.</p>
+        <h2>DİJİTAL KİTAPLIK</h2>
+      </section>
+
+      <h2>Kitaplığım</h2>
+
+      <section className="books">
+        {books.map((book, index) => (
+          <div className="book" key={index}>
+            <h3>{book.title}</h3>
+            <p>{book.subtitle}</p>
+            <small>{book.author}</small>
+            <br /><br />
+            <a href={book.link}>
+              <button>Ücretsiz Oku</button>
+            </a>
+          </div>
+        ))}
+      </section>
+
+      <footer>
+        © 2026 AHMET UTKU CAN
+        <br />
+        Tüm hakları saklıdır.
+      </footer>
+    </main>
+  );
+}
