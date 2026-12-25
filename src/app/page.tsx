@@ -12,10 +12,10 @@ const books = [
   {
     title: "KİMSE FARK ETMEDİ",
     subtitle: "Herkes sustuğumu gördü, içimde nelerin koptuğunu kimse duymadı.",
-    description: "Çocukluktan aileye, dostluktan kayıplara, hayallerden yeniden başlamaya uzanan; herkesin kendinden bir parça bulabileceği 80 sayfalık bir yolculuk.",
+    description: "Çocukluktan aileye, dostluktan kayıplara, hayallerden yeniden başlamaya uzanan; herkesin kendinden bir parça bulabileceği 87 sayfalık bir yolculuk.",
     cover: "/images/kimse-fark-etmedi.svg",
     href: "/kitap/kimse-fark-etmedi",
-    label: "İKİNCİ ESER · 80 SAYFA"
+    label: "İKİNCİ ESER · 87 SAYFA"
   }
 ];
 
