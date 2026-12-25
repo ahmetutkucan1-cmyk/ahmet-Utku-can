@@ -2,7 +2,7 @@ export const secondBookDetails = {
   title: "KİMSE FARK ETMEDİ",
   subtitle: "Herkes sustuğumu gördü, içimde nelerin koptuğunu kimse duymadı.",
   author: "AHMET UTKU CAN",
-  description: "Çocukluktan yaşlılığa, aileden dostluğa, kayıplardan yeniden başlamaya uzanan; herkesin kendinden bir parça bulabileceği 80 sayfalık dijital kitap."
+  description: "Çocukluktan yaşlılığa, aileden dostluğa, kayıplardan yeniden başlamaya uzanan; herkesin kendinden bir parça bulabileceği 87 sayfalık dijital kitap."
 };
 
 export const secondBookPages = [
@@ -95,4 +95,4 @@ export const secondBookPages = [
 {title:"Kimse Fark Etmedi",body:"Bütün bu hikâyelerin içinde ortak bir şey var: İnsanların çoğu zaman birbirinin içinden geçenleri bilmeden yan yana yaşaması. Birinin çocukluğundan kalan korkuyu, diğerinin geçim telaşını, bir başkasının kaybını görmüyoruz. Belki de fark etmek, büyük bir yetenek değil; biraz dikkat ve biraz merhamet meselesi. Bu kitabı bitirdiğinde çevrendeki insanlara başka gözle bakmanı istiyorum. Birini hemen yargılamadan önce hikâyesini merak et. Kendine de aynı anlayışı göster. Çünkü senin de anlatılmayı bekleyen bir hikâyen var.",quote:"Herkesin içinde sakladığı bir hikâye var. Biraz dikkat et; belki sen de birinin hikâyesinde görünür olursun."}
 ];
 
-if (secondBookPages.length !== 80) throw new Error("Kitap tam 80 sayfa olmalı.");
+if (secondBookPages.length !== 87) throw new Error("Kitap tam 87 sayfa olmalı.");
