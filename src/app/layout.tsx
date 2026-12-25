@@ -1,13 +1,13 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "KENDİMİ KAYBETTİM | AHMET UTKU CAN",
-  description: "Kaybedecek bir şeyim yok derken, kendimi kaybettim. Ücretsiz dijital kitap.",
+  title: "AHMET UTKU CAN | Ücretsiz Dijital Kitaplık",
+  description: "KENDİMİ KAYBETTİM ve KİMSE FARK ETMEDİ. AHMET UTKU CAN'ın herkesin ücretsiz okuyabileceği dijital kitapları.",
   openGraph: {
-    title: "KENDİMİ KAYBETTİM | AHMET UTKU CAN",
-    description: "Bir iç hesaplaşma. Ücretsiz oku.",
-    type: "book",
-    images: ["/images/kendimi-kaybettim.svg"],
+    title: "AHMET UTKU CAN | Dijital Kitaplık",
+    description: "Herkesin kendinden bir parça bulabileceği ücretsiz dijital kitaplar.",
+    type: "website",
+    images: ["/images/kimse-fark-etmedi.svg"],
   },
 };
 
